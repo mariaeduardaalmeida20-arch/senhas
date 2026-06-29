@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senha Seguro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="conteudo">
+        <header class="conteudo-header">
+            <h1 class="titulo-principal">🔓 Gerador de Senhas</h1>
+            <p class="subtitulo">Gere instantaneamente uma senha aleatória e segura</p>
+        </header>
+
+        <section class="conteudo-senha">
+            <div class="campo-grupo">
+                <input name="senha" type="text" id="campo-senha" readonly placeholder="Sua senha aparecerá aqui...">
+                <button id="btn-copiar" class="btn-secundario" title="Copiar senha">Copiar</button>
+            </div>
+        </section>
+
+        <section class="parametro">
+            <h2 class="parametro-titulo">Personalize sua senha</h2>
+            
+            <div class="parametro-container">
+                <div class="parametro-card">
+                    <h3 class="parametro-card__titulo">Número de caracteres</h3>
+                    <div class="slider-wrapper">
+                        <input type="range" id="tamanho-senha" min="6" max="32" value="12">
+                        <span id="valor-tamanho" class="destaque-azul">12</span>
+                    </div>
+                </div>                
+                
+                <div class="parametro-card">
+                    <h3 class="parametro-card__titulo">Características</h3>
+                    <div class="opcoes-grupo">
+                        <label><input type="checkbox" id="chk-maiusculas" checked> Letras Maiúsculas</label>
+                        <label><input type="checkbox" id="chk-minusculas" checked> Letras Minúsculas</label>
+                        <label><input type="checkbox" id="chk-numeros" checked> Números</label>
+                        <label><input type="checkbox" id="chk-simbolos"> Símbolos</label>
+                    </div>
+                </div>
+
+                <div class="parametro-card">
+                    <h3 class="parametro-card__titulo">Força da senha</h3>
+                    <div class="forca-bar-container">
+                        <div id="forca-indicador" class="forca-barra fraca"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-gerar" class="btn-principal">Gerar Senha</button>
+        </section>
+    </main>
+
+    <script src="main.js" defer></script>
+</body>
+
+</html>

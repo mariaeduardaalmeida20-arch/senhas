@@ -1,0 +1,104 @@
+// Seleção dos elementos usando as classes do seu HTML original
+const campoSenha = document.getElementById('campo-senha');
+// Como não havia botão no HTML original, criamos o clique direto na seção ou adicionamos o ID
+const btnGerar = document.getElementById('btn-gerar') || document.querySelector('.parametro-titulo'); 
+const btnCopiar = document.getElementById('btn-copiar');
+
+const chkTamanho = document.getElementById('tamanho-senha');
+const valorTamanho = document.getElementById('valor-tamanho');
+
+const chkMaiusculas = document.getElementById('chk-maiusculas');
+const chkMinusculas = document.getElementById('chk-minusculas');
+const chkNumeros = document.getElementById('chk-numeros');
+const chkSimbolos = document.getElementById('chk-simbolos');
+
+const indicadorForca = document.getElementById('forca-indicador');
+
+const dicionario = {
+    maiusculas: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    minusculas: 'abcdefghijklmnopqrstuvwxyz',
+    numeros: '0123456789',
+    simbolos: '!@#$%^&*()_+-=[]{}|;:,.<>/?'
+};
+
+if (chkTamanho && valorTamanho) {
+    chkTamanho.addEventListener('input', (e) => {
+        valorTamanho.textContent = e.target.value;
+    });
+}
+
+function gerarSenha() {
+    let caracteresPermitidos = '';
+    let senhaGerada = '';
+
+    // Validações caso os checkboxes existam na tela
+    if (chkMaiusculas && chkMaiusculas.checked) caracteresPermitidos += dicionario.maiusculas;
+    if (chkMinusculas && chkMinusculas.checked) caracteresPermitidos += dicionario.minusculas;
+    if (chkNumeros && chkNumeros.checked) caracteresPermitidos += dicionario.numeros;
+    if (chkSimbolos && chkSimbolos.checked) caracteresPermitidos += dicionario.simbolos;
+
+    // Se não houver checkboxes ainda, usa um padrão seguro
+    if (caracteresPermitidos === '') {
+        caracteresPermitidos = dicionario.maiusculas + dicionario.minusculas + dicionario.numeros;
+    }
+
+    const tamanho = chkTamanho ? parseInt(chkTamanho.value) : 12;
+
+    for (let i = 0; i < tamanho; i++) {
+        const indiceAleatorio = Math.floor(Math.random() * caracteresPermitidos.length);
+        senhaGerada += caracteresPermitidos[indiceAleatorio];
+    }
+
+    if (campoSenha) {
+        campoSenha.value = senhaGerada;
+        if (indicadorForca) avaliarForcaSenha(senhaGerada, tamanho);
+    }
+}
+
+function avaliarForcaSenha(senha, tamanho) {
+    let pontuacao = 0;
+    if (tamanho >= 8) pontuacao++;
+    if (tamanho >= 14) pontuacao++;
+
+    let tiposUsados = 0;
+    if (/[A-Z]/.test(senha)) tiposUsados++;
+    if (/[a-z]/.test(senha)) tiposUsados++;
+    if (/[0-9]/.test(senha)) tiposUsados++;
+    if (/[^A-Za-z0-9]/.test(senha)) tiposUsados++;
+
+    if (tiposUsados >= 2) pontuacao++;
+    if (tiposUsados >= 4) pontuacao++;
+
+    if (pontuacao <= 1) {
+        atualizarIndicadorForca('fraca');
+    } else if (pontuacao <= 3) {
+        atualizarIndicadorForca('media');
+    } else {
+        atualizarIndicadorForca('forte');
+    }
+}
+
+function atualizarIndicadorForca(classe) {
+    if (!indicadorForca) return;
+    indicadorForca.className = 'forca-barra';
+    if (classe) indicadorForca.classList.add(classe);
+}
+
+async function copiarSenha() {
+    if (!campoSenha || !campoSenha.value) return;
+    try {
+        await navigator.clipboard.writeText(campoSenha.value);
+        if (btnCopiar) {
+            const textoOriginal = btnCopiar.textContent;
+            btnCopiar.textContent = 'Copiado!';
+            setTimeout(() => { btnCopiar.textContent = textoOriginal; }, 2000);
+        }
+    } catch (err) {
+        console.error('Erro ao copiar', err);
+    }
+}
+
+if (btnGerar) btnGerar.addEventListener('click', gerarSenha);
+if (btnCopiar) btnCopiar.addEventListener('click', copiarSenha);
+
+window.addEventListener('DOMContentLoaded', gerarSenha);

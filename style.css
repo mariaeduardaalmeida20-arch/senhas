@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    /* Cores de Fundo (Seus tons de azul) */
+    --cor-de-fundo: #00162E;
+    --fundo-senha: #00244D;
+    --fundo-texto: #001E40;
+    
+    /* Cores de Destaque (Azul e Vermelho) */
+    --azul-vibrante: #0075FF;
+    --azul-hover: #0056cc;
+    --vermelho-principal: #FF3B30;
+    --vermelho-hover: #D32F2F;
+    
+    /* Neutros */
+    --branco: #FFFFFF;
+    --cinza-claro: #A0AEC0;
+    
+    /* Fontes */
+    --roboto: 'Roboto', sans-serif;
+    --roboto-mono: 'Roboto Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: var(--branco);
+    background-color: var(--cor-de-fundo);
+    font-family: var(--roboto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container Principal */
+.conteudo {
+    width: 100%;
+    max-width: 650px; /* Reduzido para criar um formato de "card" mais elegante */
+    background-color: rgba(0, 30, 64, 0.5);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Cabeçalho */
+.conteudo-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.icone-cadeado {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+}
+
+.titulo-principal {
+    font-family: var(--roboto-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--branco);
+    letter-spacing: -1px;
+}
+
+.subtitulo {
+    font-size: 16px;
+    color: var(--cinza-claro);
+    margin-top: 8px;
+}
+
+/* Display da Senha */
+.conteudo-senha {
+    background: var(--fundo-senha);
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--azul-vibrante); /* Destaque em azul na borda lateral */
+    margin-bottom: 24px;
+}
+
+.campo-grupo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+#campo-senha {
+    background-color: transparent;
+    border: none;
+    color: var(--branco);
+    font-family: var(--roboto-mono);
+    font-size: 24px;
+    width: 100%;
+    outline: none;
+}
+
+/* Parâmetros e Customização */
+.parametro {
+    background-color: var(--fundo-texto);
+    border: 1px solid rgba(0, 117, 255, 0.2);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.parametro-titulo {
+    font-family: var(--roboto-mono);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(160, 174, 192, 0.2);
+    padding-bottom: 10px;
+}
+
+.parametro-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.parametro-card__titulo {
+    font-size: 16px;
+    color: var(--cinza-claro);
+    margin-bottom: 10px;
+}
+
+/* Inputs de Seleção e Sliders */
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#tamanho-senha {
+    flex: 1;
+    accent-color: var(--azul-vibrante); /* Slider com a cor azul */
+}
+
+.destaque-azul {
+    font-family: var(--roboto-mono);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--azul-vibrante);
+    background: rgba(0, 117, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.opcoes-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.opcoes-grupo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.opcoes-grupo input[type="checkbox"] {
+    accent-color: var(--azul-vibrante);
+    width: 16px;
+    height: 16px;
+}
+
+/* Indicador de Força de Senha */
+.forca-bar-container {
+    background-color: var(--cor-de-fundo);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.forca-barra {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+}
+
+/* Cores dinâmicas para a força (pode ser controlado via JS) */
+.forca-barra.fraca { width: 33%; background-color: var(--vermelho-principal); }
+.forca-barra.media { width: 66%; background-color: #FFCC00; }
+.forca-barra.forte { width: 100%; background-color: #34C759; }
+
+/* Botões */
+button {
+    font-family: var(--roboto);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    border: none;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-principal {
+    width: 100%;
+    background-color: var(--vermelho-principal); /* Destaque principal em Vermelho */
+    color: var(--branco);
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-principal:hover {
+    background-color: var(--vermelho-hover);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--azul-vibrante);
+    border: 1px solid var(--azul-vibrante);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-secundario:hover {
+    background-color: rgba(0, 117, 255, 0.1);
+}
